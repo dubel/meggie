@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mégane R.S. · Leśna droga</title>
+    <script type="module" crossorigin src="./assets/index-CrjJlOxr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ChWZi_hl.css">
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- loader / start -->
+    <div id="loader">
+      <div class="brand">
+        <div class="rs">R.S.</div>
+        <div class="title">Mégane R.S.</div>
+        <div class="sub">leśna droga szutrowa</div>
+      </div>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <div id="load-text">Ładowanie modeli… 0%</div>
+      <button id="start" disabled>Wejdź</button>
+      <div class="hint">Najlepiej w słuchawkach 🎧</div>
+      <div class="credits">
+        Model auta (CC BY 4.0, Sketchfab): „Renault Mégane IV 2016-2024” – Merc_TV / szymonpasterczyk,
+        koła: „2018 Renault Megane R.S. Trophy 300” – Galaxy Car Showroom / adrianaflak09;
+        droga: „[UPDATE] Dirt Road Through Forest” – 99.Miles
+      </div>
+    </div>
+
+    <!-- control panel -->
+    <aside id="panel" class="hidden">
+      <section>
+        <h3>Pora dnia <span id="time-label">19:36</span></h3>
+        <input id="time" type="range" min="4" max="23" step="0.01" value="19.6" />
+        <div class="chips" id="presets">
+          <button data-h="5.6">Świt</button>
+          <button data-h="12.5">Południe</button>
+          <button data-h="19.6" class="gold">Golden hour</button>
+          <button data-h="20.6">Zmierzch</button>
+          <button data-h="22.6">Noc</button>
+        </div>
+      </section>
+      <section>
+        <h3>Pogoda <kbd>P</kbd></h3>
+        <div class="chips" id="weather">
+          <button data-w="clear">Pogodnie</button>
+          <button data-w="rain">Deszcz</button>
+          <button data-w="storm">Burza</button>
+          <button data-w="changeable">Zmienna</button>
+        </div>
+        <div class="row"><span class="lbl">Intensywność</span><input id="rain-int" type="range" min="0.15" max="1" step="0.01" value="0.75" /></div>
+        <div class="row"><span class="lbl">Wilgoć</span><div class="meter"><div id="wet-meter"></div></div></div>
+      </section>
+      <section>
+        <h3>Samochód</h3>
+        <div class="grid2">
+          <button id="door-l">Drzwi kierowcy <kbd>1</kbd></button>
+          <button id="door-r">Drzwi pasażera <kbd>2</kbd></button>
+          <button id="door-t">Bagażnik <kbd>3</kbd></button>
+          <button id="door-h">Maska <kbd>4</kbd></button>
+          <button id="seat-d">Za kierownicę <kbd>F</kbd></button>
+          <button id="seat-p">Fotel pasażera <kbd>G</kbd></button>
+        </div>
+        <button id="drive" class="drive-btn">🏁 Jedź <kbd>J</kbd></button>
+        <button id="cam" class="drive-btn cam-btn" hidden>📷 Widok: za autem <kbd>V</kbd></button>
+        <button id="race" class="drive-btn cam-btn">🏆 Wyścig <kbd>L</kbd></button>
+        <div class="engine-row">
+          <button id="engine" class="start-stop"><span>ENGINE</span><b>START</b><span>STOP</span></button>
+          <div class="engine-side">
+            <button id="throttle">Gaz <kbd>Spacja</kbd></button>
+            <button id="horn">Klakson <kbd>H</kbd></button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h3>Grafika <span id="quality-label"></span></h3>
+        <div class="chips" id="quality">
+          <button data-q="auto">Auto</button>
+          <button data-q="low">Niska</button>
+          <button data-q="medium">Średnia</button>
+          <button data-q="high">Wysoka</button>
+          <button data-q="ultra">Ultra</button>
+        </div>
+      </section>
+      <section>
+        <h3>Dźwięk</h3>
+        <div class="row"><span class="lbl">Głośność</span><input id="vol" type="range" min="0" max="1.5" step="0.01" value="0.9" /></div>
+      </section>
+      <section>
+        <button id="hud" class="drive-btn">Ukryj menu <kbd>M</kbd></button>
+        <p class="pad-note">🎮 Pad Xbox: lewa gałka skręt · RT gaz · LT hamulec · A ręczny · B klakson · X na koła ·
+          Y widok · LB spryskiwacz · RB silnik · Menu jazda · View menu · krzyżak pora dnia / pogoda / drzwi ·
+          wciśnięcie lewej gałki wyścig · prawa gałka rozglądanie</p>
+      </section>
+      <button id="panel-toggle" title="Ukryj panel">⟩</button>
+    </aside>
+
+    <!-- tachometer -->
+    <div id="tacho" class="off">
+      <svg viewBox="0 0 200 120">
+        <path class="track" d="M20,110 A80,80 0 1,1 180,110" />
+        <path class="red" d="M20,110 A80,80 0 1,1 180,110" />
+        <path id="tacho-arc" class="val" d="M20,110 A80,80 0 1,1 180,110" />
+      </svg>
+      <div class="rpm"><b id="rpm">0</b><span>obr/min</span></div>
+      <div class="boost">BOOST <i id="boost-bar"></i></div>
+      <div class="drive-hud"><b id="kmh">0</b><span>km/h</span><i id="gear">1</i></div>
+    </div>
+
+    <div id="help" class="hidden">
+      <b>Mysz</b> obrót kamery · <b>klik w drzwi / maskę / klapę</b> otwórz/zamknij · <b>F/G</b> wsiądź/wysiądź ·
+      <b>R</b> silnik · <b>Spacja</b> gaz · <b>H</b> klakson · <b>P</b> pogoda · <b>K</b> spryskiwacz · <b>T</b> pora dnia ·
+      <b>V</b> (w aucie) wyżej / niżej · <b>3/4</b> bagażnik / maska · <b>M</b> menu · <b>J</b> jazda
+    </div>
+    <div id="help-drive" class="hidden">
+      <b>W/S</b> gaz / hamulec (wsteczny) · <b>A/D</b> skręt · <b>Spacja</b> ręczny · <b>V</b> widok za autem / kabina / kabina wysoko ·
+      <b>X</b> postaw auto na koła · <b>L</b> wyścig / jazda swobodna · <b>K</b> spryskiwacz · <b>1–4</b> drzwi / bagażnik / maska · <b>M</b> menu · <b>J</b> koniec jazdy · pad też działa 🎮
+    </div>
+    <div id="toast"></div>
+
+    <!-- race mode -->
+    <div id="race-hud" hidden>
+      <div id="race-lap">Start…</div>
+      <div id="race-time">0:00.00</div>
+      <div class="race-row"><span>Ostatnie <b id="race-last">–</b></span><span>Najlepsze <b id="race-best">–</b></span></div>
+    </div>
+    <div id="race-banner"></div>
+
+  </body>
+</html>
